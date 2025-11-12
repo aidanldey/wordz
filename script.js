@@ -116,11 +116,6 @@ function submitGuess() {
         return;
     }
 
-    if (!WORD_LIST.includes(guess)) {
-        showMessage('Not a valid word!', 'error');
-        return;
-    }
-
     if (guesses.includes(guess)) {
         showMessage('You already guessed that word!', 'error');
         return;
