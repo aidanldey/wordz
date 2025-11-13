@@ -31,6 +31,21 @@ const messageEl = document.getElementById('message');
 const remainingEl = document.getElementById('remaining');
 const keys = document.querySelectorAll('.key');
 
+// Create game board UI
+function createGameBoard() {
+    gameBoard.innerHTML = '';
+    for (let i = 0; i < MAX_GUESSES; i++) {
+        const row = document.createElement('div');
+        row.className = 'guess-row';
+        for (let j = 0; j < 5; j++) {
+            const box = document.createElement('div');
+            box.className = 'letter-box';
+            row.appendChild(box);
+        }
+        gameBoard.appendChild(row);
+    }
+}
+
 // Initialize game
 function initGame() {
     if (WORD_LIST.length === 0) {
@@ -56,17 +71,7 @@ function initGame() {
     });
 
     // Create game board
-    gameBoard.innerHTML = '';
-    for (let i = 0; i < MAX_GUESSES; i++) {
-        const row = document.createElement('div');
-        row.className = 'guess-row';
-        for (let j = 0; j < 5; j++) {
-            const box = document.createElement('div');
-            box.className = 'letter-box';
-            row.appendChild(box);
-        }
-        gameBoard.appendChild(row);
-    }
+    createGameBoard();
 
     guessInput.focus();
     console.log('Target word:', targetWord); // For testing - remove in production
@@ -268,7 +273,17 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
+// Create the board immediately so it's always visible
+createGameBoard();
+
 // Load words and start the game
 loadWords().then(() => {
-    initGame();
+    if (WORD_LIST.length > 0) {
+        initGame();
+    } else {
+        showMessage('Failed to load word list. Please refresh.', 'error');
+    }
+}).catch((error) => {
+    console.error('Error initializing game:', error);
+    showMessage('Failed to load word list. Please refresh.', 'error');
 });
